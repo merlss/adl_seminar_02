@@ -1,0 +1,25 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Data & checkpoints (too large for git)
+# data/
+# checkpoints/
+# *.pt
+*.pth
+*.npy
+*.npz
+checkpoints/perturbed_noise_01
+checkpoints/perturbed_noise_02
+
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Figures (regenerable)
+figures/
+
+# OS
+.DS_Store

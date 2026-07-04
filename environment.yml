@@ -1,0 +1,30 @@
+name: neuroai
+
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.12
+  - pip
+
+  # Core scientific computing
+  - numpy>=1.26
+  - scipy>=1.13
+  - scikit-learn>=1.5
+  - pandas>=2.2
+
+  # Deep learning (conda handles CUDA automatically)
+  - pytorch>=2.3
+  - torchvision>=0.18
+  #- pytorch-cuda=12.1  # remove this line if no GPU
+
+  # Plotting
+  - matplotlib>=3.9
+  - seaborn>=0.13
+
+  # Notebooks
+  - jupyter
+  - ipykernel
+  - tqdm

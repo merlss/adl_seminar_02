@@ -1,0 +1,82 @@
+Schritt 1] Synthetische Gehirndaten erzeugen ...
+Downloading https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz to ../data/cifar-10-python.tar.gz
+100%|█████████████████████████████| 170M/170M [23:46<00:00, 120kB/s]
+Extracting ../data/cifar-10-python.tar.gz to ../data
+Files already downloaded and verified
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /Users/deryakilicarslan/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+100%|██████████████████████████| 44.7M/44.7M [00:05<00:00, 9.23MB/s]
+Downloading: "https://download.pytorch.org/models/resnet34-b627a593.pth" to /Users/deryakilicarslan/.cache/torch/hub/checkpoints/resnet34-b627a593.pth
+100%|██████████████████████████| 83.3M/83.3M [00:09<00:00, 8.96MB/s]
+  Projektion: PCA  (256 Komponenten erklaeren 95.4% der Feature-Varianz)
+  Voxel-Qualitaet (linearer Probe direkt auf V_clean): acc=0.845  (Chance=0.10)
+  -> Das ist die OBERGRENZE an Klasseninformation in den Voxels. Der Angriff-Decoder
+     kann hoechstens so gut werden; liegt die Leakage deutlich darunter, ist der Angreifer schwach.
+  Train: 10000  Test: 2000  Voxel-Dim: 256
+
+[Schritt 2] Encoder trainieren (Features -> Voxel) ...
+  [Encoder] Epoch 20/60  MSE=0.6940
+  [Encoder] Epoch 40/60  MSE=0.6413
+  [Encoder] Epoch 60/60  MSE=0.6153
+  [Encoder] MSE  train=0.4790  test=0.7931  (Voxel-Varianz ~1.0; <<1 = lernt etwas, ~1 = Underfitting)
+
+[Probe] Klassifikator auf echtem CIFAR trainieren (nur Messung) ...
+  [Probe] Epoch 5/15  acc=0.532
+  [Probe] Epoch 10/15  acc=0.665
+  [Probe] Epoch 15/15  acc=0.786
+
+[Schritt 4] sigma-Sweep ...
+  [Decoder(s=0.0)] Epoch 10/30  MSE=0.0249  (1-SSIM)=0.4083
+  [Decoder(s=0.0)] Epoch 20/30  MSE=0.0185  (1-SSIM)=0.3306
+  [Decoder(s=0.0)] Epoch 30/30  MSE=0.0161  (1-SSIM)=0.2968
+  sigma= 0.0  Utility(R2)=+0.207  Leakage(acc)=0.317  PixelMSE=0.0599
+  [Decoder(s=0.1)] Epoch 10/30  MSE=0.0251  (1-SSIM)=0.4080
+  [Decoder(s=0.1)] Epoch 20/30  MSE=0.0183  (1-SSIM)=0.3284
+  [Decoder(s=0.1)] Epoch 30/30  MSE=0.0160  (1-SSIM)=0.2957
+  sigma= 0.1  Utility(R2)=+0.197  Leakage(acc)=0.338  PixelMSE=0.0618
+  [Decoder(s=0.25)] Epoch 10/30  MSE=0.0257  (1-SSIM)=0.4092
+  [Decoder(s=0.25)] Epoch 20/30  MSE=0.0185  (1-SSIM)=0.3273
+  [Decoder(s=0.25)] Epoch 30/30  MSE=0.0162  (1-SSIM)=0.2943
+  sigma=0.25  Utility(R2)=+0.144  Leakage(acc)=0.306  PixelMSE=0.0673
+  [Decoder(s=0.5)] Epoch 10/30  MSE=0.0274  (1-SSIM)=0.4168
+  [Decoder(s=0.5)] Epoch 20/30  MSE=0.0195  (1-SSIM)=0.3346
+  [Decoder(s=0.5)] Epoch 30/30  MSE=0.0169  (1-SSIM)=0.3002
+  sigma= 0.5  Utility(R2)=-0.042  Leakage(acc)=0.272  PixelMSE=0.0745
+  [Decoder(s=0.75)] Epoch 10/30  MSE=0.0290  (1-SSIM)=0.4224
+  [Decoder(s=0.75)] Epoch 20/30  MSE=0.0207  (1-SSIM)=0.3393
+  [Decoder(s=0.75)] Epoch 30/30  MSE=0.0178  (1-SSIM)=0.3038
+  sigma=0.75  Utility(R2)=-0.354  Leakage(acc)=0.203  PixelMSE=0.0836
+  [Decoder(s=1.0)] Epoch 10/30  MSE=0.0319  (1-SSIM)=0.4341
+  [Decoder(s=1.0)] Epoch 20/30  MSE=0.0219  (1-SSIM)=0.3478
+  [Decoder(s=1.0)] Epoch 30/30  MSE=0.0190  (1-SSIM)=0.3127
+  sigma= 1.0  Utility(R2)=-0.790  Leakage(acc)=0.165  PixelMSE=0.0911
+  [Decoder(s=1.5)] Epoch 10/30  MSE=0.0323  (1-SSIM)=0.4382
+  [Decoder(s=1.5)] Epoch 20/30  MSE=0.0226  (1-SSIM)=0.3545
+  [Decoder(s=1.5)] Epoch 30/30  MSE=0.0197  (1-SSIM)=0.3198
+  sigma= 1.5  Utility(R2)=-2.037  Leakage(acc)=0.127  PixelMSE=0.0975
+  [Decoder(s=2.0)] Epoch 10/30  MSE=0.0350  (1-SSIM)=0.4465
+  [Decoder(s=2.0)] Epoch 20/30  MSE=0.0230  (1-SSIM)=0.3560
+  [Decoder(s=2.0)] Epoch 30/30  MSE=0.0200  (1-SSIM)=0.3207
+  sigma= 2.0  Utility(R2)=-3.783  Leakage(acc)=0.105  PixelMSE=0.1011
+  [Decoder(s=3.0)] Epoch 10/30  MSE=0.0363  (1-SSIM)=0.4530
+  [Decoder(s=3.0)] Epoch 20/30  MSE=0.0235  (1-SSIM)=0.3603
+  [Decoder(s=3.0)] Epoch 30/30  MSE=0.0204  (1-SSIM)=0.3239
+  sigma= 3.0  Utility(R2)=-8.773  Leakage(acc)=0.110  PixelMSE=0.1032
+
+Ergebnisse: ../figures/results.csv
+Plot:       ../figures/tradeoff_curve.png
+
+--- Interpretation (relativer Abfall ggue. sigma=0) ---
+ sigma   Utility%   Leakage%   Befund
+   0.0     100.0%     100.0%   
+   0.1      95.2%     106.6%   
+  0.25      69.9%      96.7%   
+   0.5     -20.5%      85.9%   
+  0.75    -171.4%      64.0%   
+   1.0    -382.6%      52.1%   
+   1.5    -986.2%      40.0%   
+   2.0   -1831.4%      33.2%   
+   3.0   -4246.5%      34.8%   
+
+Lesart: Wenn ueber den sigma-Bereich die Leakage-Spalte deutlich schneller faellt
+als die Utility-Spalte, schuetzt das Rauschen echt. Fallen beide parallel,
+ist es nur Qualitaetsverlust und die Governance-Empfehlung laeuft (so) leer.
